@@ -60,3 +60,38 @@
 | Платформа и пилот на финтехе | месяцы 3–6 | первая витрина, SQL Server 2008 выведен |
 | Все домены | месяцы 7–9 | все публикуют данные, медконтур изолирован |
 | Портал для бизнеса | месяцы 10–12 | самообслуживание работает, легаси только в клиниках |
+
+## Задание 4. Облачная инфраструктура и Terraform
+
+- Диаграмма: [diagram.png](Task4/diagram.png) (исходник [diagram.drawio](Task4/diagram.drawio))
+- Конфигурация: [main.tf](Task4/main.tf), [variables.tf](Task4/variables.tf), [outputs.tf](Task4/outputs.tf), [terraform.tfvars](Task4/terraform.tfvars)
+- [Обоснование](Task4/justification.md)
+
+![Диаграмма](Task4/diagram.png)
+
+Terraform создаёт сеть, подсеть, NAT, группу безопасности, диск данных и сервер без публичного IP. Облако, биллинг, каталог, сервисный аккаунт и ключи создаются вручную.
+
+Запуск (реквизиты облака берутся из переменных окружения):
+
+```bash
+export YC_CLOUD_ID=...
+export YC_FOLDER_ID=...
+export YC_SERVICE_ACCOUNT_KEY_FILE=~/.yc/key.json
+cd Task4 && terraform init && terraform plan && terraform apply
+```
+
+### Результат запуска
+
+`terraform apply` создал 7 ресурсов:
+
+![terraform apply](Task4/apply.png)
+
+Повторный `terraform plan` показывает, что изменений нет: облако совпадает с кодом.
+
+![terraform plan](Task4/plan.png)
+
+Сервер в консоли Yandex Cloud: работает, без публичного IP.
+
+![Сервер в консоли](Task4/yandex_cloud_vm.png)
+
+После проверки ресурсы удалены через `terraform destroy`.

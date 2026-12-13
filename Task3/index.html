@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Технический радар «Будущее 2.0»</title>
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <script src="https://zalando.github.io/tech-radar/release/radar-0.12.js"></script>
+  <style>body { margin: 0; background: #fff; }</style>
+</head>
+<body>
+<svg id="radar"></svg>
+<script>
+  // quadrant: 0 языки, 1 инструменты, 2 платформы, 3 методы
+  // ring: 0 Adopt, 1 Trial, 2 Assess, 3 Hold
+  // moved: 2 новое, 0 уже используется, -1 выводим из эксплуатации
+  const t = (label, quadrant, ring, moved) => ({ label, quadrant, ring, moved, active: true });
+
+  radar_visualization({
+    svg_id: "radar",
+    width: 1450,
+    height: 1000,
+    title: "Технический радар «Будущее 2.0»",
+    date: "2026.12",
+    font_family: "Arial, Helvetica",
+    print_layout: true,
+    colors: { background: "#fff", grid: "#bbb", inactive: "#ddd" },
+    quadrants: [
+      { name: "Языки и фреймворки" },
+      { name: "Инструменты" },
+      { name: "Платформы" },
+      { name: "Методы" }
+    ],
+    rings: [
+      { name: "ADOPT", color: "#5ba300" },
+      { name: "TRIAL", color: "#009eb0" },
+      { name: "ASSESS", color: "#b09f00" },
+      { name: "HOLD", color: "#c7574f" }
+    ],
+    entries: [
+      t("Yandex Cloud", 2, 0, 2),
+      t("Apache Kafka", 2, 0, 2),
+      t("Object Storage (S3)", 2, 0, 2),
+      t("PostgreSQL", 2, 0, 2),
+      t("ClickHouse", 2, 1, 2),
+      t("SQL Server 2008", 2, 3, -1),
+      t("Свои серверы", 2, 3, -1),
+
+      t("Terraform", 1, 0, 2),
+      t("Keycloak", 1, 0, 2),
+      t("Superset", 1, 1, 2),
+      t("dbt", 1, 1, 2),
+      t("Airflow", 1, 1, 2),
+      t("Debezium", 1, 1, 2),
+      t("DataHub", 1, 2, 2),
+      t("Apache Camel (ESB)", 1, 3, -1),
+      t("Power BI", 1, 3, -1),
+
+      t("Python", 0, 0, 0),
+      t("Go", 0, 0, 0),
+      t("Java", 0, 0, 0),
+      t("PowerBuilder", 0, 3, -1),
+
+      t("Infrastructure as Code", 3, 0, 2),
+      t("Data Mesh", 3, 1, 2),
+      t("Data contracts", 3, 1, 2),
+      t("Strangler Fig", 3, 1, 2),
+      t("Бизнес-логика в DWH", 3, 3, -1)
+    ]
+  });
+</script>
+</body>
+</html>
